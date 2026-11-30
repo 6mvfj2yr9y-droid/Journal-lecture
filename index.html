@@ -125,6 +125,16 @@ body.compact .year-nav button{width:26px;height:26px;font-size:1rem}
 body.compact #page-accueil.active{flex:1;min-height:0;overflow:auto}
 body.accueil h1{font-size:2.1rem;line-height:1.15}
 body.accueil header{padding:12px 0 16px}
+/* bibliothèque d'accueil */
+.year-bar{display:flex;justify-content:center;margin-bottom:8px}
+#home-year{width:auto;min-width:180px;text-align:center;font-weight:bold;padding:6px 10px}
+.bookcase{height:clamp(170px,28dvh,250px);overflow-y:auto;border:5px solid #8a5a3c;border-radius:8px;background:var(--card);padding:6px 8px 0;margin-bottom:12px;box-shadow:inset 0 0 10px rgba(0,0,0,.15)}
+.shelf-row{display:flex;align-items:flex-end;gap:3px;min-height:112px;padding-top:4px}
+.board{height:8px;background:#8a5a3c;border-radius:2px;margin:0 -8px 4px;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.spine{position:relative;flex:none;border-radius:3px 3px 1px 1px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset -3px 0 4px rgba(0,0,0,.18),inset 2px 0 2px rgba(255,255,255,.25)}
+.spine span{writing-mode:vertical-rl;font-size:.62rem;font-weight:bold;max-height:calc(100% - 26px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
+.spine::before,.spine::after{content:'';position:absolute;left:0;right:0;height:2px;background:rgba(0,0,0,.28)}
+.spine::before{top:8px}.spine::after{bottom:8px}
 </style>
 </head>
 <body class="compact accueil">
@@ -138,10 +148,9 @@ body.accueil header{padding:12px 0 16px}
 </header>
 
 <div id="page-accueil" class="section-page active">
-<div class="hero"><svg viewBox="12 16 510 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rangée de livres"><g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="90" width="44" height="120" rx="5" fill="#f6c7d1"/><polygon points="42.0,105.0 43.9,109.5 48.7,109.8 45.0,113.0 46.1,117.7 42.0,115.2 37.9,117.7 39.0,113.0 35.3,109.8 40.1,109.5" fill="#f7d25f" stroke-width="1.2"/><polygon points="42.0,135.0 43.9,139.5 48.7,139.8 45.0,143.0 46.1,147.7 42.0,145.2 37.9,147.7 39.0,143.0 35.3,139.8 40.1,139.5" fill="#f7d25f" stroke-width="1.2"/><polygon points="42.0,165.0 43.9,169.5 48.7,169.8 45.0,173.0 46.1,177.7 42.0,175.2 37.9,177.7 39.0,173.0 35.3,169.8 40.1,169.5" fill="#f7d25f" stroke-width="1.2"/><rect x="68" y="30" width="46" height="180" rx="5" fill="#fbe9bf"/><circle cx="91" cy="58" r="2.2" fill="#b49be0" stroke="none"/><circle cx="91" cy="78" r="2.2" fill="#b49be0" stroke="none"/><circle cx="91" cy="98" r="2.2" fill="#b49be0" stroke="none"/><circle cx="91" cy="118" r="2.2" fill="#b49be0" stroke="none"/><circle cx="91" cy="138" r="2.2" fill="#b49be0" stroke="none"/><circle cx="91" cy="158" r="2.2" fill="#b49be0" stroke="none"/><circle cx="91" cy="178" r="2.2" fill="#b49be0" stroke="none"/><rect x="118" y="70" width="40" height="140" rx="5" fill="#b9d8ef"/><circle cx="130" cy="98" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="130" cy="115" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="130" cy="132" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="130" cy="149" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="130" cy="166" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="130" cy="183" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="130" cy="200" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="98" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="115" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="132" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="149" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="166" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="183" r="2.2" fill="#7aa6cf" stroke="none"/><circle cx="144" cy="200" r="2.2" fill="#7aa6cf" stroke="none"/><rect x="162" y="100" width="30" height="110" rx="5" fill="#ddd4ef"/><line x1="162" y1="116" x2="192" y2="116" stroke-width="1.8"/><line x1="162" y1="192" x2="192" y2="192" stroke-width="1.8"/><rect x="196" y="40" width="50" height="170" rx="5" fill="#c0e4d7"/><path d="M221 62 L221 200" fill="none"/><ellipse cx="230" cy="95" rx="4" ry="10" transform="rotate(40 230 95)" fill="#c9dcb9"/><ellipse cx="212" cy="120" rx="4" ry="10" transform="rotate(-40 212 120)" fill="#c9dcb9"/><ellipse cx="230" cy="145" rx="4" ry="10" transform="rotate(40 230 145)" fill="#c9dcb9"/><ellipse cx="212" cy="170" rx="4" ry="10" transform="rotate(-40 212 170)" fill="#c9dcb9"/><rect x="250" y="22" width="46" height="188" rx="5" fill="#f4b7a9"/><line x1="250" y1="40" x2="296" y2="40" stroke-width="1.8"/><line x1="250" y1="52" x2="296" y2="52" stroke-width="1.8"/><path d="M273 87 C266 82 269 76 273 80 C277 76 280 82 273 87Z" fill="#e98c8c" stroke-width="1.2"/><path d="M273 111 C266 106 269 100 273 104 C277 100 280 106 273 111Z" fill="#e98c8c" stroke-width="1.2"/><path d="M273 135 C266 130 269 124 273 128 C277 124 280 130 273 135Z" fill="#e98c8c" stroke-width="1.2"/><path d="M273 159 C266 154 269 148 273 152 C277 148 280 154 273 159Z" fill="#e98c8c" stroke-width="1.2"/><line x1="250" y1="188" x2="296" y2="188" stroke-width="1.8"/><line x1="250" y1="198" x2="296" y2="198" stroke-width="1.8"/><rect x="300" y="60" width="38" height="150" rx="5" fill="#fbe9bf"/><line x1="300" y1="76" x2="338" y2="76" stroke-width="1.8"/><circle cx="319" cy="100" r="2.2" fill="#e4a45c" stroke="none"/><circle cx="319" cy="124" r="2.2" fill="#e4a45c" stroke="none"/><circle cx="319" cy="148" r="2.2" fill="#e4a45c" stroke="none"/><circle cx="319" cy="172" r="2.2" fill="#e4a45c" stroke="none"/><rect x="342" y="90" width="30" height="120" rx="5" fill="#f2c5d4"/><path d="M357 120 C350 115 353 109 357 113 C361 109 364 115 357 120Z" fill="#e98c8c" stroke-width="1.2"/><path d="M357 147 C350 142 353 136 357 140 C361 136 364 142 357 147Z" fill="#e98c8c" stroke-width="1.2"/><path d="M357 174 C350 169 353 163 357 167 C361 163 364 169 357 174Z" fill="#e98c8c" stroke-width="1.2"/><rect x="376" y="36" width="44" height="174" rx="5" fill="#cabfe7"/><path d="M398 56 L398 200" fill="none"/><ellipse cx="407" cy="80" rx="4" ry="10" transform="rotate(40 407 80)" fill="#c9dcb9"/><ellipse cx="389" cy="104" rx="4" ry="10" transform="rotate(-40 389 104)" fill="#c9dcb9"/><ellipse cx="407" cy="128" rx="4" ry="10" transform="rotate(40 407 128)" fill="#c9dcb9"/><ellipse cx="389" cy="152" rx="4" ry="10" transform="rotate(-40 389 152)" fill="#c9dcb9"/><ellipse cx="407" cy="176" rx="4" ry="10" transform="rotate(40 407 176)" fill="#c9dcb9"/><rect x="424" y="70" width="50" height="140" rx="5" fill="#fbe4aa"/><line x1="424" y1="82" x2="474" y2="82" stroke-width="1.8"/><line x1="424" y1="92" x2="474" y2="92" stroke-width="1.8"/><line x1="424" y1="194" x2="474" y2="194" stroke-width="1.8"/><rect x="478" y="100" width="36" height="110" rx="5" fill="#bddaef"/><polygon points="496,150 502,160 496,170 490,160" fill="#f7d25f" stroke-width="1.2"/></g></svg></div>
+<div class="year-bar"><select id="home-year" onchange="setHomeYear(this.value)"></select></div>
+<div class="bookcase" id="bookcase"></div>
 <div class="card welcome">
-<h2>Bienvenue dans ton carnet</h2>
-<p style="margin-top:5px;color:var(--muted)">Un espace doux et privé pour enregistrer toutes tes histoires.</p>
 <div class="stats-grid">
 <div class="stat-box"><div class="num" id="stat-total">0</div>Livres lus</div>
 <div class="stat-box"><div class="num" id="stat-papier">0</div>Papier</div>
@@ -284,13 +293,13 @@ function showPage(id){
 }
 
 function updateStats(){
-  const c = f => books.filter(b => b.format === f).length;
-  document.getElementById('stat-total').textContent = books.length;
+  const L = yearBooks(), c = f => L.filter(b => b.format === f).length;
+  document.getElementById('stat-total').textContent = L.length;
   document.getElementById('stat-papier').textContent = c('Papier');
   document.getElementById('stat-wattpad').textContent = c('Wattpad');
   document.getElementById('stat-epub').textContent = c('Epub');
   document.getElementById('stat-pdf').textContent = c('PDF');
-  updateReadStats();
+  fillYears(); renderShelf(); updateReadStats();
 }
 
 function filterFormat(f){
@@ -372,7 +381,8 @@ function saveCurrentBook(){
     positives: v('book-positives'), negatives: v('book-negatives'), quotes: v('book-quotes'), characters: v('book-characters'),
     cover: p.style.display !== 'none' ? p.src : null,
     lastPage: (books.find(b => b.id === currentBookId) || {}).lastPage,
-    coverFit: currentFit
+    coverFit: currentFit,
+    color: keepColor(p.style.display !== 'none' ? p.src : null)
   };
   const backup = books.slice();
   const i = books.findIndex(b => b.id === currentBookId);
@@ -511,6 +521,92 @@ function renderTrackerTable(){
   document.getElementById('tracker-table').innerHTML = h;
 }
 
+let homeYearSel = String(new Date().getFullYear()), colorPending = {};
+function bookYear(b){
+  const d = b.endDate || b.startDate;
+  const y = d ? parseInt(d.slice(0, 4), 10) : new Date(b.id).getFullYear();
+  return y || new Date().getFullYear();
+}
+function yearBooks(){ return homeYearSel === 'all' ? books : books.filter(b => bookYear(b) === +homeYearSel); }
+function fillYears(){
+  const ys = new Set([new Date().getFullYear()]);
+  books.forEach(b => ys.add(bookYear(b)));
+  const arr = [...ys].sort((a, b) => b - a), sel = document.getElementById('home-year');
+  sel.innerHTML = '<option value="all">Toutes les années</option>' + arr.map(y => `<option value="${y}">${y}</option>`).join('');
+  if (homeYearSel !== 'all' && !ys.has(+homeYearSel)) homeYearSel = String(arr[0]);
+  sel.value = homeYearSel;
+}
+function setHomeYear(v){
+  homeYearSel = v;
+  if (v !== 'all'){ trackerYear = +v; renderTrackerTable(); }
+  updateStats();
+}
+function keepColor(cover){
+  const o = books.find(b => b.id === currentBookId);
+  return o && o.cover === cover ? o.color : undefined;
+}
+function hashStr(x){ let h = 0; for (const ch of String(x)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+const PASTELS = ['#e8b4c0', '#a9c9a4', '#f3d38a', '#9fc3e0', '#c7b3e3', '#f0a994', '#8fd0c0'];
+function spineHTML(b){
+  const h = hashStr(b.id), w = 24 + h % 12, ht = 84 + (h >> 4) % 24;
+  const col = b.color || PASTELS[h % PASTELS.length];
+  const m = /^#(..)(..)(..)$/.exec(col) || [];
+  const lum = (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) / 255;
+  return `<div class="spine" onclick="openBookSheet(${b.id})" style="width:${w}px;height:${ht}px;background:${col};color:${lum > 0.6 ? '#2b2420' : '#fff'}"><span>${esc(b.title) || '…'}</span></div>`;
+}
+function renderShelf(){
+  const el = document.getElementById('bookcase'), list = yearBooks();
+  const W = (el.clientWidth || 320) - 16, rows = [];
+  let row = [], used = 0;
+  list.forEach(b => {
+    const w = 24 + hashStr(b.id) % 12 + 3;
+    if (used + w > W && row.length){ rows.push(row); row = []; used = 0; }
+    row.push(b); used += w;
+  });
+  if (row.length) rows.push(row);
+  while (rows.length < 2) rows.push([]);
+  el.innerHTML = rows.map(r => `<div class="shelf-row">${r.map(spineHTML).join('')}</div><div class="board"></div>`).join('');
+  list.forEach(b => {
+    if (b.cover && !b.color && !colorPending[b.id]){
+      colorPending[b.id] = 1;
+      dominantColor(b.cover).then(c => { if (c){ b.color = c; saveBooks(); renderShelf(); } });
+    }
+  });
+}
+function dominantColor(src){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const n = 40, c = document.createElement('canvas');
+        c.width = c.height = n;
+        const x = c.getContext('2d');
+        x.drawImage(img, 0, 0, n, n);
+        const d = x.getImageData(0, 0, n, n).data;
+        const bins = Array.from({length: 12}, () => ({w: 0, r: 0, g: 0, b: 0}));
+        let ar = 0, ag = 0, ab = 0;
+        for (let i = 0; i < d.length; i += 4){
+          const r = d[i], g = d[i+1], b = d[i+2];
+          ar += r; ag += g; ab += b;
+          const mx = Math.max(r, g, b), mn = Math.min(r, g, b), df = mx - mn, l = (mx + mn) / 510;
+          if (df < 30 || l < 0.1 || l > 0.93) continue;
+          const sat = df / 255 / (1 - Math.abs(2 * l - 1));
+          const h = mx === r ? ((g - b) / df + 6) % 6 : mx === g ? (b - r) / df + 2 : (r - g) / df + 4;
+          const B = bins[Math.floor(h * 2) % 12], w = sat * (df / 255) + 0.02;
+          B.w += w; B.r += r * w; B.g += g * w; B.b += b * w;
+        }
+        let best = bins[0];
+        bins.forEach(B => { if (B.w > best.w) best = B; });
+        const px = d.length / 4;
+        const rgb = best.w > 0.5 ? [best.r / best.w, best.g / best.w, best.b / best.w] : [ar / px, ag / px, ab / px];
+        res('#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''));
+      }catch(e){ res(null); }
+    };
+    img.onerror = () => res(null);
+    img.src = src;
+  });
+}
+window.addEventListener('resize', () => { if (document.getElementById('page-accueil').classList.contains('active')) renderShelf(); });
 let currentFit = 'contain';
 function setFit(m){
   currentFit = m;
