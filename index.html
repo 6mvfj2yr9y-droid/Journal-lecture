@@ -114,27 +114,25 @@ body.compact table{height:100%}
 body.compact .year-nav{margin-bottom:4px;font-size:.9rem}
 body.compact .year-nav button{width:26px;height:26px;font-size:1rem}
 /* accueil : tout dans l'écran */
-#page-accueil .welcome{padding:14px}
-#page-accueil h2{font-size:1.1rem}
-#page-accueil .stats-grid{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-#page-accueil .stat-box{padding:8px 2px;font-size:.68rem}
-#page-accueil .stat-box .num{font-size:1.2rem}
-#page-accueil .card[style]{margin-top:10px!important}
-#page-accueil .card p{margin:4px 0 8px!important}
-#page-accueil .nav-btn{padding:8px 18px!important;font-size:1rem!important}
-body.compact #page-accueil.active{flex:1;min-height:0;overflow:auto}
+#stats-panel .welcome{padding:14px}
+#stats-panel h2{font-size:1.1rem}
+#stats-panel .stats-grid{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+#stats-panel .stat-box{padding:8px 2px;font-size:.68rem}
+#stats-panel .stat-box .num{font-size:1.2rem}
+#stats-panel .card[style]{margin-top:10px!important}
+#stats-panel .card p{margin:4px 0 8px!important}
+#stats-panel .nav-btn{padding:8px 18px!important;font-size:1rem!important}
+body.compact #page-accueil.active{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 body.accueil h1{font-size:2.1rem;line-height:1.15}
 body.accueil header{padding:12px 0 16px}
 /* bibliothèque d'accueil */
 .year-bar{display:flex;justify-content:center;margin-bottom:8px}
-#home-year{width:auto;min-width:180px;text-align:center;font-weight:bold;padding:6px 10px}
-.bookcase{height:clamp(170px,28dvh,250px);overflow-y:auto;border:5px solid #8a5a3c;border-radius:8px;background:var(--card);padding:6px 8px 0;margin-bottom:12px;box-shadow:inset 0 0 10px rgba(0,0,0,.15)}
-.shelf-row{display:flex;align-items:flex-end;gap:3px;min-height:112px;padding-top:4px}
-.board{height:8px;background:#8a5a3c;border-radius:2px;margin:0 -8px 4px;box-shadow:0 2px 3px rgba(0,0,0,.25)}
-.spine{position:relative;flex:none;border-radius:3px 3px 1px 1px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset -3px 0 4px rgba(0,0,0,.18),inset 2px 0 2px rgba(255,255,255,.25)}
-.spine span{writing-mode:vertical-rl;font-size:.62rem;font-weight:bold;max-height:calc(100% - 26px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
-.spine::before,.spine::after{content:'';position:absolute;left:0;right:0;height:2px;background:rgba(0,0,0,.28)}
-.spine::before{top:8px}.spine::after{bottom:8px}
+.year-select{width:auto;min-width:180px;text-align:center;font-weight:bold;padding:6px 10px}
+.bookcase{flex:1;min-height:0;overflow-y:auto;border-radius:10px;background:#1c2447;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;box-shadow:inset 0 0 0 2px #2d3868}
+.comp{display:flex;align-items:flex-end;gap:2px;background:#0b1022;border-radius:4px;padding:4px 4px 6px;overflow:hidden;box-shadow:inset 0 -6px 0 #2d3868}
+.spine{position:relative;flex:none;border-radius:2px 2px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset -2px 0 3px rgba(0,0,0,.2),inset 1px 0 1px rgba(255,255,255,.3)}
+.spine span{writing-mode:vertical-rl;font-size:.52rem;font-weight:bold;max-height:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
+#stats-panel{flex:1;min-height:0;overflow:auto}
 </style>
 </head>
 <body class="compact accueil">
@@ -148,28 +146,9 @@ body.accueil header{padding:12px 0 16px}
 </header>
 
 <div id="page-accueil" class="section-page active">
-<div class="year-bar"><select id="home-year" onchange="setHomeYear(this.value)"></select></div>
+<div class="year-bar"><select id="home-year" class="year-select" onchange="setHomeYear(this.value)"></select></div>
 <div class="bookcase" id="bookcase"></div>
-<div class="card welcome">
-<div class="stats-grid">
-<div class="stat-box"><div class="num" id="stat-total">0</div>Livres lus</div>
-<div class="stat-box"><div class="num" id="stat-papier">0</div>Papier</div>
-<div class="stat-box"><div class="num" id="stat-wattpad">0</div>Wattpad</div>
-<div class="stat-box"><div class="num" id="stat-epub">0</div>Epub</div>
-<div class="stat-box"><div class="num" id="stat-pdf">0</div>PDF</div>
-</div>
-<div id="read-days" style="margin-top:12px;font-weight:bold;color:var(--accent)"></div>
-<div id="read-max" style="font-size:.72rem;color:var(--muted);margin-top:2px"></div>
-</div>
-<div style="text-align:center"><button class="nav-btn" style="font-size:1.1rem;padding:12px 24px" onclick="openNewBookSheet()">+ Ajouter une lecture</button></div>
-<div class="card" style="margin-top:20px;text-align:center">
-<h3 style="font-size:1rem;color:var(--accent)">Sauvegarde de mes données</h3>
-<p style="font-size:.8rem;color:var(--muted);margin:6px 0 12px">Exporte un fichier pour garder une copie ou changer de téléphone.</p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-<button class="nav-btn" onclick="exportData()">⬇ Exporter</button>
-<button class="nav-btn" onclick="document.getElementById('import-input').click()">⬆ Importer</button>
-<input type="file" id="import-input" accept=".json,application/json" style="display:none" onchange="importData(event)">
-</div></div>
+
 </div>
 
 <div id="page-bibliotheque" class="section-page">
@@ -180,6 +159,7 @@ body.accueil header{padding:12px 0 16px}
 <button class="tab-item" data-format="Epub" onclick="filterFormat('Epub')">Epub</button>
 <button class="tab-item" data-format="PDF" onclick="filterFormat('PDF')">PDF</button>
 </div>
+<div style="text-align:center;margin-bottom:14px"><button class="nav-btn" style="font-size:1rem;padding:10px 22px" onclick="openNewBookSheet()">+ Ajouter une lecture</button></div>
 <div class="book-grid" id="book-grid"></div>
 </div>
 
@@ -225,6 +205,29 @@ body.accueil header{padding:12px 0 16px}
 <div class="format-tabs">
 <button class="sub-tab active" id="mode-livres" onclick="setMode('livres')">📚 Livres</button>
 <button class="sub-tab" id="mode-wattpad" onclick="setMode('wattpad')">💬 Wattpad</button>
+<button class="sub-tab" id="mode-stats" onclick="setMode('stats')">📊 Stats</button>
+</div>
+<div id="stats-panel" style="display:none">
+<div class="year-bar"><select class="year-select" onchange="setHomeYear(this.value)"></select></div>
+<div class="card welcome">
+<div class="stats-grid">
+<div class="stat-box"><div class="num" id="stat-total">0</div>Livres lus</div>
+<div class="stat-box"><div class="num" id="stat-papier">0</div>Papier</div>
+<div class="stat-box"><div class="num" id="stat-wattpad">0</div>Wattpad</div>
+<div class="stat-box"><div class="num" id="stat-epub">0</div>Epub</div>
+<div class="stat-box"><div class="num" id="stat-pdf">0</div>PDF</div>
+</div>
+<div id="read-days" style="margin-top:12px;font-weight:bold;color:var(--accent)"></div>
+<div id="read-max" style="font-size:.72rem;color:var(--muted);margin-top:2px"></div>
+</div>
+<div class="card" style="margin-top:20px;text-align:center">
+<h3 style="font-size:1rem;color:var(--accent)">Sauvegarde de mes données</h3>
+<p style="font-size:.8rem;color:var(--muted);margin:6px 0 12px">Exporte un fichier pour garder une copie ou changer de téléphone.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<button class="nav-btn" onclick="exportData()">⬇ Exporter</button>
+<button class="nav-btn" onclick="document.getElementById('import-input').click()">⬆ Importer</button>
+<input type="file" id="import-input" accept=".json,application/json" style="display:none" onchange="importData(event)">
+</div></div>
 </div>
 <div class="card tracker-input">
 <div class="row"><input type="date" id="tracker-date" onchange="updateTrackerUI()">
@@ -299,7 +302,7 @@ function updateStats(){
   document.getElementById('stat-wattpad').textContent = c('Wattpad');
   document.getElementById('stat-epub').textContent = c('Epub');
   document.getElementById('stat-pdf').textContent = c('PDF');
-  fillYears(); renderShelf(); updateReadStats();
+  fillYears(); if (document.getElementById('page-accueil').classList.contains('active')) renderShelf(); updateReadStats();
 }
 
 function filterFormat(f){
@@ -406,9 +409,13 @@ function deleteCurrentBook(){
 
 let trackerMode = 'livres';
 function setMode(m){
-  trackerMode = m;
-  document.getElementById('mode-livres').classList.toggle('active', m === 'livres');
-  document.getElementById('mode-wattpad').classList.toggle('active', m === 'wattpad');
+  const st = m === 'stats';
+  if (!st) trackerMode = m;
+  ['livres', 'wattpad', 'stats'].forEach(k => document.getElementById('mode-' + k).classList.toggle('active', k === m));
+  document.getElementById('stats-panel').style.display = st ? 'block' : 'none';
+  document.querySelector('.tracker-input').style.display = st ? 'none' : '';
+  document.querySelector('.grid-card').style.display = st ? 'none' : '';
+  if (st){ updateStats(); return; }
   fillTrackerBooks(); buildLegend(); renderTrackerTable();
 }
 function buildLegend(){
@@ -531,10 +538,10 @@ function yearBooks(){ return homeYearSel === 'all' ? books : books.filter(b => b
 function fillYears(){
   const ys = new Set([new Date().getFullYear()]);
   books.forEach(b => ys.add(bookYear(b)));
-  const arr = [...ys].sort((a, b) => b - a), sel = document.getElementById('home-year');
-  sel.innerHTML = '<option value="all">Toutes les années</option>' + arr.map(y => `<option value="${y}">${y}</option>`).join('');
+  const arr = [...ys].sort((a, b) => b - a);
   if (homeYearSel !== 'all' && !ys.has(+homeYearSel)) homeYearSel = String(arr[0]);
-  sel.value = homeYearSel;
+  const html = '<option value="all">Toutes les années</option>' + arr.map(y => `<option value="${y}">${y}</option>`).join('');
+  document.querySelectorAll('.year-select').forEach(sel => { sel.innerHTML = html; sel.value = homeYearSel; });
 }
 function setHomeYear(v){
   homeYearSel = v;
@@ -547,25 +554,29 @@ function keepColor(cover){
 }
 function hashStr(x){ let h = 0; for (const ch of String(x)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
 const PASTELS = ['#e8b4c0', '#a9c9a4', '#f3d38a', '#9fc3e0', '#c7b3e3', '#f0a994', '#8fd0c0'];
-function spineHTML(b){
-  const h = hashStr(b.id), w = 24 + h % 12, ht = 84 + (h >> 4) % 24;
+function spineW(b){ return 20 + hashStr(b.id) % 9; }
+function spineHTML(b, compH){
+  const h = hashStr(b.id), ht = Math.round(compH * (0.55 + ((h >> 4) % 40) / 100));
   const col = b.color || PASTELS[h % PASTELS.length];
   const m = /^#(..)(..)(..)$/.exec(col) || [];
   const lum = (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) / 255;
-  return `<div class="spine" onclick="openBookSheet(${b.id})" style="width:${w}px;height:${ht}px;background:${col};color:${lum > 0.6 ? '#2b2420' : '#fff'}"><span>${esc(b.title) || '…'}</span></div>`;
+  return `<div class="spine" onclick="openBookSheet(${b.id})" style="width:${spineW(b)}px;height:${ht}px;background:${col};color:${lum > 0.6 ? '#2b2420' : '#fff'}"><span>${esc(b.title) || '…'}</span></div>`;
 }
 function renderShelf(){
   const el = document.getElementById('bookcase'), list = yearBooks();
-  const W = (el.clientWidth || 320) - 16, rows = [];
-  let row = [], used = 0;
+  const rowH = Math.max(90, Math.floor((el.clientHeight - 12 - 24) / 5));
+  const cw = Math.max(60, (el.clientWidth - 18) / 2 - 8);
+  const comps = [];
+  let cur = [], used = 0;
   list.forEach(b => {
-    const w = 24 + hashStr(b.id) % 12 + 3;
-    if (used + w > W && row.length){ rows.push(row); row = []; used = 0; }
-    row.push(b); used += w;
+    const w = spineW(b) + 2;
+    if (used + w > cw && cur.length){ comps.push(cur); cur = []; used = 0; }
+    cur.push(b); used += w;
   });
-  if (row.length) rows.push(row);
-  while (rows.length < 2) rows.push([]);
-  el.innerHTML = rows.map(r => `<div class="shelf-row">${r.map(spineHTML).join('')}</div><div class="board"></div>`).join('');
+  if (cur.length) comps.push(cur);
+  while (comps.length < 10 || comps.length % 2) comps.push([]);
+  el.style.gridAutoRows = rowH + 'px';
+  el.innerHTML = comps.map(c => `<div class="comp">${c.map(b => spineHTML(b, rowH - 10)).join('')}</div>`).join('');
   list.forEach(b => {
     if (b.cover && !b.color && !colorPending[b.id]){
       colorPending[b.id] = 1;
