@@ -133,7 +133,7 @@ body.accueil header{padding:12px 0 16px}
 :root[data-theme="dark"]{--shelf-in:#2a2622}
 .bookcase{flex:1;min-height:0;overflow-y:auto;border-radius:10px;background:var(--accent);padding:6px;display:grid;grid-template-columns:1fr;gap:6px;align-content:start}
 .comp{display:flex;align-items:flex-end;gap:2px;background:var(--shelf-in);border-radius:4px;padding:4px 6px 6px;overflow:hidden;box-shadow:inset 0 -6px 0 var(--accent)}
-.spine{position:relative;flex:none;border-radius:2px 2px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset -2px 0 3px rgba(0,0,0,.2),inset 1px 0 1px rgba(255,255,255,.3)}
+.spine{position:relative;flex:none;border-radius:7px 7px 5px 5px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset -2px 0 3px rgba(0,0,0,.2),inset 1px 0 1px rgba(255,255,255,.3)}
 .spine span{writing-mode:vertical-rl;font-weight:bold;max-height:calc(100% - 8px);white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.2}
 #stats-panel{flex:1;min-height:0;overflow:auto}
 </style>
@@ -557,19 +557,34 @@ function keepColor(cover){
 }
 function hashStr(x){ let h = 0; for (const ch of String(x)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
 const PASTELS = ['#e8b4c0', '#a9c9a4', '#f3d38a', '#9fc3e0', '#c7b3e3', '#f0a994', '#8fd0c0'];
+const FORMAT_COLORS = {Papier: '#c3a6ec', Wattpad: '#ffb36b', PDF: '#a9dba2', Epub: '#9fcdf2'};
+const INK = '#2b2420', LT = 'rgba(255,255,255,.55)';
 function dims(b, compH){
-  const h = hashStr(b.id), ht = Math.round(compH * (0.72 + ((h >> 4) % 28) / 100));
-  const len = (b.title || '…').trim().length, avail = Math.max(30, ht - 12);
-  let fs = 9.5;
-  while (fs > 7 && Math.ceil(len * fs * 0.64 * 1.12 / avail) > 3) fs -= 0.5;
-  const lines = Math.max(1, Math.ceil(len * fs * 0.64 * 1.12 / avail));
-  return {ht, fs, w: Math.max(20 + h % 6, Math.round(lines * fs * 1.25 + 8))};
+  const h = hashStr(b.id);
+  return {ht: Math.round(compH * (0.72 + ((h >> 4) % 28) / 100)), w: 22 + h % 12};
 }
-function spineHTML(b, d){
-  const h = hashStr(b.id), col = b.color || PASTELS[h % PASTELS.length];
-  const m = /^#(..)(..)(..)$/.exec(col) || [];
-  const lum = (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) / 255;
-  return `<div class="spine" onclick="openBookSheet(${b.id})" style="width:${d.w}px;height:${d.ht}px;background:${col};color:${lum > 0.6 ? '#2b2420' : '#fff'}"><span style="font-size:${d.fs}px">${esc(b.title) || '…'}</span></div>`;
+function deco(p, w, h){
+  const cx = w / 2, L = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  const caps = n => [...Array(n).keys()].map(i => L(1, 8 + i * 3, w - 1, 8 + i * 3) + L(1, h - 8 - i * 3, w - 1, h - 8 - i * 3)).join('');
+  const star = (y, r) => `<path d="M${cx} ${y - r}Q${cx} ${y} ${cx + r} ${y}Q${cx} ${y} ${cx} ${y + r}Q${cx} ${y} ${cx - r} ${y}Q${cx} ${y} ${cx} ${y - r}Z"/>`;
+  switch (p){
+    case 0: return caps(2) + `<ellipse cx="${cx}" cy="${h / 2}" rx="${w * 0.28}" ry="${h * 0.2}" fill="${LT}"/>`;
+    case 1: return caps(3) + `<rect x="${w * 0.22}" y="${h * 0.25}" width="${w * 0.56}" height="${h * 0.5}" rx="3" fill="${LT}"/>`;
+    case 2: return caps(1) + [0.3, 0.5, 0.7].map(f => `<polygon points="${cx},${h * f - 9} ${cx + w * 0.28},${h * f} ${cx},${h * f + 9} ${cx - w * 0.28},${h * f}" fill="${LT}"/>`).join('');
+    case 3: return caps(2) + L(w * 0.28, 18, w * 0.28, h - 18) + L(w * 0.72, 18, w * 0.72, h - 18) + `<circle cx="${cx}" cy="${h * 0.4}" r="1.4" fill="${INK}"/><circle cx="${cx}" cy="${h * 0.5}" r="2.6"/><circle cx="${cx}" cy="${h * 0.6}" r="1.4" fill="${INK}"/>`;
+    case 4: return `<rect x="0" y="0" width="${w}" height="${h * 0.16}" fill="${LT}" stroke="none"/><rect x="0" y="${h * 0.84}" width="${w}" height="${h * 0.16}" fill="${LT}" stroke="none"/>` + caps(1) + L(cx, h * 0.3, cx, h * 0.7);
+    case 5: return star(h * 0.28, 5) + L(cx, h * 0.28 + 9, cx, h * 0.42) + `<circle cx="${cx}" cy="${h * 0.5}" r="1.8"/>` + L(cx, h * 0.58, cx, h * 0.72 - 9) + star(h * 0.72, 5);
+    case 6: return [0.22, 0.4, 0.58, 0.76].map(f => `<rect x="${w * 0.2}" y="${h * f - 5}" width="${w * 0.6}" height="10" rx="5" fill="${LT}"/>`).join('');
+    default: return caps(1) + [0.26, 0.46, 0.66, 0.86].map(f => `<g>${L(cx - 5, h * f, cx + 5, h * f)}${L(cx - 3.5, h * f - 3.5, cx + 3.5, h * f + 3.5)}${L(cx + 3.5, h * f - 3.5, cx - 3.5, h * f + 3.5)}<circle cx="${cx}" cy="${h * f}" r="1.6" fill="${INK}"/></g>`).join('');
+  }
+}
+function spineHTML(b, d, st){
+  const h = hashStr(b.id), col = FORMAT_COLORS[b.format] || '#d8cfc4';
+  return `<div class="spine" onclick="openBookSheet(${b.id})" style="width:${d.w}px;height:${d.ht}px;background:${col}${st ? ';' + st : ''}"><svg width="${d.w}" height="${d.ht}" viewBox="0 0 ${d.w} ${d.ht}" style="display:block" fill="none" stroke="${INK}" stroke-width="1" stroke-opacity=".7">${deco((h >> 2) % 8, d.w, d.ht)}</svg></div>`;
+}
+function lyingHTML(x){
+  const h = hashStr(x.b.id), col = FORMAT_COLORS[x.b.format] || '#d8cfc4';
+  return `<div onclick="openBookSheet(${x.b.id})" style="position:relative;cursor:pointer;width:${x.L}px;height:${x.T}px;border-radius:6px;overflow:hidden;background:${col};box-shadow:inset 0 -2px 3px rgba(0,0,0,.15)"><svg width="${x.T}" height="${x.L}" viewBox="0 0 ${x.T} ${x.L}" style="position:absolute;left:50%;top:50%;margin:${-x.L / 2}px 0 0 ${-x.T / 2}px;transform:rotate(90deg)" fill="none" stroke="${INK}" stroke-width="1" stroke-opacity=".7">${deco((h >> 2) % 8, x.T, x.L)}</svg></div>`;
 }
 const PLANTS = [
   '<path d="M12 36h16l-2 12H14z" fill="#c98a62"/><rect x="10" y="33" width="20" height="4" rx="1" fill="#b3764f"/><ellipse cx="20" cy="22" rx="5" ry="12" fill="#6f9f6a"/><ellipse cx="12" cy="26" rx="4" ry="10" fill="#86b27d" transform="rotate(-30 12 26)"/><ellipse cx="28" cy="26" rx="4" ry="10" fill="#86b27d" transform="rotate(30 28 26)"/>',
@@ -581,18 +596,34 @@ function renderShelf(){
   const el = document.getElementById('bookcase'), list = yearBooks();
   const rowH = Math.max(90, Math.floor((el.clientHeight - 12 - 24) / 5));
   const cw = Math.max(120, el.clientWidth - 24);
-  const items = list.map(b => ({b, d: dims(b, rowH - 10)})).sort((x, y) => hashStr(x.b.id + 's') - hashStr(y.b.id + 's'));
-  const total = items.reduce((a, it) => a + it.d.w + 2, 0);
+  const units = [], lying = [];
+  list.forEach(b => {
+    const h = hashStr(b.id), g = hashStr(b.id + 'k') % 10, d = dims(b, rowH - 10);
+    if (g < 2) lying.push({b, L: 48 + h % 20, T: 14 + (h >> 3) % 5});
+    else if (g === 2){
+      d.ht = Math.round(d.ht * 0.88);
+      const a = 8 + (h >> 5) % 7, sg = (h >> 2) % 2 ? 1 : -1, ex = Math.ceil(d.ht * Math.sin(a * Math.PI / 180));
+      const st = `position:absolute;bottom:0;left:${sg > 0 ? 0 : ex}px;transform-origin:bottom ${sg > 0 ? 'right' : 'left'};transform:rotate(${sg * a}deg)`;
+      units.push({key: b.id, w: d.w + ex, html: `<div style="position:relative;flex:none;width:${d.w + ex}px;height:${d.ht}px">${spineHTML(b, d, st)}</div>`});
+    }
+    else units.push({key: b.id, w: d.w, html: spineHTML(b, d)});
+  });
+  for (let i = 0; i < lying.length; i += 3){
+    const grp = lying.slice(i, i + 3);
+    units.push({key: grp[0].b.id + 'l', w: Math.max(...grp.map(x => x.L)), html: `<div style="display:flex;flex-direction:column;gap:1px;align-items:center;flex:none">${grp.map(lyingHTML).join('')}</div>`});
+  }
+  units.sort((x, y) => hashStr(x.key + 's') - hashStr(y.key + 's'));
+  const total = units.reduce((a, u) => a + u.w + 2, 0);
   let C = Math.max(5, Math.ceil(total / (cw * 0.7))), rows;
   for (;;){
     rows = Array.from({length: C}, () => ({it: [], u: 0}));
     let ok = true;
-    for (const it of items){
-      const w = it.d.w + 2, st = hashStr(it.b.id + 'p') % C;
+    for (const u of units){
+      const w = u.w + 2, st = hashStr(u.key + 'p') % C;
       let placed = false;
       for (let i = 0; i < C && !placed; i++){
         const r = rows[(st + i) % C];
-        if (r.u + w <= cw){ r.it.push(it); r.u += w; placed = true; }
+        if (r.u + w <= cw){ r.it.push(u); r.u += w; placed = true; }
       }
       if (!placed){ ok = false; break; }
     }
@@ -601,7 +632,7 @@ function renderShelf(){
   }
   const ph = Math.min(56, Math.round(rowH * 0.5)), pw = Math.round(ph * 0.8) + 2;
   rows.forEach((r, i) => {
-    const html = r.it.map(it => spineHTML(it.b, it.d));
+    const html = r.it.map(u => u.html);
     let free = cw - r.u, n = 0;
     while (free >= pw + 16 && n < 2 && hashStr('pl' + i + n) % 3 !== 0){
       html.splice(hashStr('pp' + i + n) % (html.length + 1), 0, plantHTML((i + n) % 3, ph));
@@ -611,12 +642,6 @@ function renderShelf(){
   });
   el.style.gridAutoRows = rowH + 'px';
   el.innerHTML = rows.map(r => `<div class="comp">${r.html}</div>`).join('');
-  list.forEach(b => {
-    if (b.cover && !b.color && !colorPending[b.id]){
-      colorPending[b.id] = 1;
-      dominantColor(b.cover).then(c => { if (c){ b.color = c; saveBooks(); renderShelf(); } });
-    }
-  });
 }
 function dominantColor(src){
   return new Promise(res => {
